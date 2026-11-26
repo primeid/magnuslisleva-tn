@@ -15,10 +15,10 @@ interface Props {
   pageTitle?: string;
   /** Responsive srcset for the LCP image preload (entry covers) */
   preloadSrcset?: string;
-  preview?: boolean;
+  documentView?: boolean;
 }
 
-const { title, description = siteConfig.description, fileLabel, jsonLd, ogImage, pageTitle, preloadSrcset, preview = false } = Astro.props;
+const { title, description = siteConfig.description, fileLabel, jsonLd, ogImage, pageTitle, preloadSrcset, documentView = false } = Astro.props;
 const pageTitleFinal = pageTitle ?? (title ? `${title} | ${siteConfig.title}` : siteConfig.title);
 const pathname = Astro.url.pathname;
 const label = fileLabel ?? title ?? "README";
@@ -53,7 +53,7 @@ const siteLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content="Magnus Lislevatn" />
-    <meta name="robots" content={preview ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/earth-mark.svg" type="image/svg+xml" />
     <link rel="shortcut icon" href="/earth-mark.svg" type="image/svg+xml" />
@@ -90,8 +90,8 @@ const siteLd = {
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   </head>
   <body>
-    <div class:list={["app-shell", { "preview-shell": preview }]}>
-      <Navigator currentPath={pathname} preview={preview} />
+    <div class:list={["app-shell", { "document-shell": documentView }]}>
+      <Navigator currentPath={pathname} expandTexts={documentView} />
       <section class="file-shell">
         <header class="file-header">
           <div class="file-header-left">
@@ -106,7 +106,6 @@ const siteLd = {
             <h1>{label}</h1>
           </div>
           <div class="file-header-actions">
-            {preview && <a class="preview-exit" href="/">Current site</a>}
             <button
               class="theme-toggle theme-cycle-btn"
               type="button"

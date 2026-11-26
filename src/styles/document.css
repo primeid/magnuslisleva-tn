@@ -1,0 +1,95 @@
+.document-shell .file-header h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-shell .file-header-left { min-width: 0; }
+.document-shell .file-header-actions { flex-shrink: 0; }
+.site-document {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  font: 1.18rem/1.5 "Newsreader Variable", serif;
+}
+
+.site-document a { text-underline-offset: .19em; }
+.site-document a:hover { color: var(--accent-strong); }
+.site-document a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-document img { display: block; max-width: 100%; height: auto; }
+.site-document h1, .site-document h2, .site-document p { margin: 0; }
+.site-document h1, .site-document h2 { font-weight: 500; line-height: 1.08; }
+.site-document .label, .site-document .text-link, .site-document .socials {
+  font: .76rem/1.5 "IBM Plex Mono", monospace;
+}
+.site-document .label { color: var(--text-soft); }
+.site-document .text-link { color: var(--accent); }
+
+.site-document .masthead { padding: .6rem 0 1.65rem; }
+.site-document .masthead h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin-bottom: .45rem; }
+.site-document .masthead p, .site-document .summary { color: var(--text-soft); max-width: 55ch; }
+
+.site-document .feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+}
+.site-document .feature-copy { padding: 1.25rem; }
+.site-document .feature-copy h2 { font-size: clamp(1.35rem, 3vw, 2.2rem); margin: .5rem 0; }
+.site-document .feature-copy h2 a { text-decoration: none; }
+.site-document .feature-image { background: white; }
+.site-document .feature-image img { width: 100%; }
+
+.site-document .section-split { padding-top: 1.85rem; }
+.site-document .section-split > h2 {
+  padding: .4rem .6rem;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  font: .8rem/1.4 "IBM Plex Mono", monospace;
+}
+.site-document .index-list, .site-document .socials { list-style: none; margin: 0; padding: 0; }
+.site-document .index-list li { border-bottom: 1px solid var(--line); }
+.site-document .index-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .65rem;
+  padding: .65rem .6rem;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.site-document .index-row:hover { background: var(--accent-soft); }
+.site-document .arrow { color: var(--accent); }
+.site-document .about { display: flex; align-items: center; gap: 1.25rem; padding-top: .85rem; }
+.site-document .about img { width: min(29%, 7rem); border: 1px solid var(--line-strong); }
+.site-document .socials { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .55rem; }
+
+.site-document .reading { max-width: 42rem; margin-inline: auto; }
+.site-document .reading-head { margin: 1.25rem 0; }
+.site-document .reading h1 { margin: .55rem 0; font-size: clamp(1.8rem, 5vw, 3.6rem); }
+.site-document .reading-cover { margin: 1.5rem auto; width: min(100%, 32rem); }
+.site-document .prose { overflow-wrap: anywhere; }
+.site-document .prose :is(p, ul, ol, blockquote, figure, pre, table) { margin: 0 0 1.2em; }
+.site-document .prose h2 { font-size: 1.4em; margin: 1.5em 0 .5em; }
+.site-document .prose blockquote { border-left: 2px solid var(--line); padding-left: 1rem; }
+.site-document .prose pre { overflow-x: auto; }
+.site-document .prose a { color: var(--accent); }
+.site-document .reading-gallery { display: grid; gap: 1rem; }
+
+@media (max-width: 960px) {
+  .document-shell .file-scroll-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 18px;
+  }
+  .document-shell .file-scroll-shell .win-scrollbar { display: grid !important; width: auto; }
+  .document-shell .file-body { scrollbar-width: none; }
+  .document-shell .win-scroll-thumb { touch-action: none; }
+}
+
+@media (max-width: 560px) {
+  .site-document .feature { grid-template-columns: 1fr; }
+  .site-document .feature-image img { max-height: 12rem; object-fit: contain; }
+  .site-document .index-row { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .5rem; }
+  .site-document .index-row .label { grid-column: 1 / -1; }
+}
