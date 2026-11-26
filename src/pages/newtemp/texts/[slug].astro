@@ -14,7 +14,7 @@ const { entry } = Astro.props;
 const { data, Content } = entry;
 ---
 
-<PreviewLayout title={`${data.title} · Magnus Lislevatn`} description={data.excerpt}>
+<PreviewLayout title={`${data.title} · Magnus Lislevatn`} description={data.excerpt} fileLabel={`${entry.slug}.txt`}>
   <article class="reading">
     <a class="text-link" href="/newtemp/#texts"><span aria-hidden="true">←</span> All texts</a>
     <header class="reading-head">

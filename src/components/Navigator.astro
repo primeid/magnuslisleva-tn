@@ -4,13 +4,16 @@ import { siteConfig } from "../site.config";
 
 interface Props {
   currentPath: string;
+  preview?: boolean;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, preview = false } = Astro.props;
+const home = preview ? "/newtemp/" : "/";
+const textsPath = preview ? "/newtemp/texts/" : "/texts/";
 const texts = getPublishedTexts();
 const creations = getPublishedCreations();
 
-const isHome = currentPath === "/";
+const isHome = currentPath === home || (preview && currentPath === "/newtemp");
 const isGames = currentPath.startsWith("/games");
 const isTags = currentPath.startsWith("/tags");
 const isNewsletter = currentPath.startsWith("/newsletter");
@@ -19,11 +22,11 @@ const isNewsletter = currentPath.startsWith("/newsletter");
 <aside class="navigator-shell">
   <section class="navigator-header">
     <div class="navigator-profile">
-      <a class="navigator-mark" href="/" aria-label="Open README">
+      <a class="navigator-mark" href={home} aria-label="Open README">
         <img src="/earth-mark.svg" alt="" />
       </a>
       <div>
-        <a href="/">{siteConfig.title}</a>
+        <a href={home}>{siteConfig.title}</a>
       </div>
     </div>
   </section>
@@ -32,17 +35,17 @@ const isNewsletter = currentPath.startsWith("/newsletter");
     <nav class="directory" aria-label="Site directory" data-win-scroll-body>
       <ul>
         <li>
-          <a class:list={["directory-link", { active: isHome }]} href="/">
+          <a class:list={["directory-link", { active: isHome }]} href={home}>
             <span class="directory-icon">README</span>
             <strong>About</strong>
           </a>
         </li>
       </ul>
 
-      <div class="folder" data-folder-id="texts">
+      <div class:list={["folder", { "is-open": preview }]} data-folder-id={preview ? "preview-texts" : "texts"}>
         <a
-          class:list={["directory-link", "folder-link", { active: currentPath === "/texts/" }]}
-          href="/texts/"
+          class:list={["directory-link", "folder-link", { active: currentPath === textsPath }]}
+          href={preview ? "/newtemp/#texts" : textsPath}
           data-folder-link
         >
           <span class="directory-icon">DIR</span>
@@ -54,8 +57,8 @@ const isNewsletter = currentPath.startsWith("/newsletter");
             texts.map((entry) => (
               <li>
                 <a
-                  href={`/texts/${entry.slug}/`}
-                  class={currentPath === `/texts/${entry.slug}/` ? "active-leaf" : undefined}
+                  href={`${textsPath}${entry.slug}/`}
+                  class={currentPath === `${textsPath}${entry.slug}/` ? "active-leaf" : undefined}
                 >
                   <span class="directory-icon">TXT</span>
                   <strong>{entry.data.title}</strong>

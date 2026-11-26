@@ -1,42 +1,16 @@
 ---
-import "@fontsource-variable/newsreader";
-import "@fontsource/ibm-plex-mono/400.css";
+import BaseLayout from "./BaseLayout.astro";
 import "../styles/preview.css";
 
 interface Props {
   title: string;
   description: string;
+  fileLabel: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, fileLabel } = Astro.props;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f4f1e7" />
-    <link rel="icon" href="/earth-mark.svg" type="image/svg+xml" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="topline frame">
-      <a class="wordmark" href="/newtemp/">Magnus Lislevatn</a>
-      <nav aria-label="Main navigation">
-        <a href="/newtemp/#texts">Texts</a>
-        <a href="/newtemp/#creations">Creations</a>
-        <a href="/newtemp/#about">About</a>
-        <a href="/newsletter/">Newsletter <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
-    <main class="frame" id="main"><slot /></main>
-    <footer class="footline frame">
-      <a class="wordmark" href="/newtemp/">Magnus Lislevatn</a>
-      <a href="/">Current site <span aria-hidden="true">↗</span></a>
-    </footer>
-  </body>
-</html>
+<BaseLayout title={title} description={description} fileLabel={fileLabel} preview>
+  <div class="preview-document"><slot /></div>
+</BaseLayout>

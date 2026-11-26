@@ -12,10 +12,10 @@ const socialLinks = siteConfig.socialLinks.filter(({ label }) =>
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 ---
 
-<PreviewLayout title="Magnus Lislevatn" description={siteConfig.description}>
+<PreviewLayout title="Magnus Lislevatn" description={siteConfig.description} fileLabel="README">
   <section class="masthead" aria-labelledby="site-name">
-    <h1 id="site-name">Magnus<br class="name-break" /> Lislevatn</h1>
-    <p>Essays on philosophy and technology, alongside music and small things made for the web.</p>
+    <h1 id="site-name">Magnus Lislevatn</h1>
+    <p>{siteConfig.description}</p>
   </section>
 
   {featured && (
@@ -24,7 +24,6 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZ
         <p class="label">Featured essay</p>
         <h2 id="featured-title"><a href={`/newtemp/texts/${featured.slug}/`}>{featured.data.title}</a></h2>
         <p class="summary">{featured.data.excerpt}</p>
-        <a class="text-link" href={`/newtemp/texts/${featured.slug}/`}>Read the essay <span aria-hidden="true">↗</span></a>
       </div>
       {featured.data.cover && (
         <a class="feature-image" href={`/newtemp/texts/${featured.slug}/`} aria-label={`Read ${featured.data.title}`}>
