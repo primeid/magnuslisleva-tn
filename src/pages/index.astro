@@ -1,4 +1,5 @@
 ---
+import SpotifyPlayer from "../components/SpotifyPlayer.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/document.css";
 import { getPublishedCreations, getPublishedTexts, getEntryUrl } from "../lib/content";
@@ -10,6 +11,7 @@ const creations = getPublishedCreations();
 const socialLinks = siteConfig.socialLinks.filter(({ label }) =>
   ["LinkedIn", "X", "Spotify", "GitHub"].includes(label),
 );
+const spotify = siteConfig.socialLinks.find(({ label }) => label === "Spotify");
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 ---
 
@@ -57,8 +59,8 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZ
           <li><a class="index-row" href={getEntryUrl(entry)}><span class="label">{entry.data.creationType}</span><span>{entry.data.title}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
         ))}
         <li><a class="index-row" href="/games/"><span class="label">Play</span><span>Browser games</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a class="index-row" href="https://open.spotify.com/artist/7sXarElnQwciBhUXZhm52H"><span class="label">Listen</span><span>Music on Spotify</span><span class="arrow" aria-hidden="true">↗</span></a></li>
       </ul>
+      {spotify && <SpotifyPlayer artistUrl={spotify.href} />}
     </section>
 
     <section class="section-split" id="about" aria-labelledby="about-heading">
